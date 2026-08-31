@@ -1,0 +1,24 @@
+# Dependencies and build output
+node_modules/
+.pnpm-store/
+dist/
+build/
+.expo/
+.expo-shared/
+coverage/
+*.log
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+service-account*.json
+*-service-account.json
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
