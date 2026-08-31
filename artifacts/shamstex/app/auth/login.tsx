@@ -431,10 +431,7 @@ export default function LoginScreen() {
   ) => {
     setLoading(true);
     const sessionToken = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
-    // Always store the authenticated phone in E.164 form. Legacy local-format
-    // phones make order ownership queries fail for both customers and staff once
-    // Firestore rules compare against auth.token.phone_number.
-    const phoneToUse = migrateLocalToE164(existingUser?.phone || e164Phone);
+    const phoneToUse = existingUser?.phone || e164Phone;
 
     const existingRecord = findCustomerByPhone(phoneToUse);
     const ownerOverride = isOwnerPhone(phoneToUse);

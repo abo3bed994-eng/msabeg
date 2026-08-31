@@ -87,6 +87,9 @@ export interface Product {
   description?: string;
   inStock: boolean;
   unit?: ProductUnit;
+  // Optional per-product minimum order quantity.
+  minimumEnabled?: boolean;
+  minimumQuantity?: number;
   // Fabric specifications
   width?: number; // العرض بالسنتيمتر
   gsm?: number; // المقطع / الوزن (جرام لكل متر مربع)

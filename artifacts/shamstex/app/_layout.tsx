@@ -49,24 +49,16 @@ function RootLayoutNav() {
   const pendingNotifNav = useRef<string | null>(null);
   const appReady = splashDone && !isLoading && navigated.current;
 
-  // Push registration is non-critical. Delay it until the authenticated tree is
-  // stable so native notification setup cannot interrupt the first screen on
-  // Android release builds. The timer is cancelled on logout/unmount.
+  // Register for push notifications whenever a user logs in
   useEffect(() => {
+    if (user && pushRegistered.current !== user.phone) {
+      pushRegistered.current = user.phone;
+      registerForPushNotifications(user.phone, user.role).catch(() => {});
+    }
     if (!user) {
       pushRegistered.current = null;
-      return;
     }
-    if (pushRegistered.current === user.phone) return;
-    const phone = user.phone;
-    const role = user.role;
-    const timer = setTimeout(() => {
-      if (pushRegistered.current === phone) return;
-      pushRegistered.current = phone;
-      registerForPushNotifications(phone, role).catch(() => {});
-    }, 30000);
-    return () => clearTimeout(timer);
-  }, [user?.phone, user?.role]);
+  }, [user]);
 
   useEffect(() => {
     let sub: { remove: () => void } | null = null;
@@ -154,8 +146,7 @@ function RootLayoutNav() {
         <Stack.Screen name="admin/settings/stats" options={{ headerShown: false }} />
         <Stack.Screen name="admin/settings/contacts" options={{ headerShown: false }} />
         <Stack.Screen name="admin/settings/socials" options={{ headerShown: false }} />
-        <Stack.Screen name="admin/settings/yarns" options={{ headerShown: false }} />
-        <Stack.Screen name="admin/settings/companions" options={{ headerShown: false }} />
+        <Stack.Screen name="admin/settings/ads" options={{ headerShown: false }} />
         <Stack.Screen name="admin/settings/categories" options={{ headerShown: false }} />
         <Stack.Screen name="admin/settings/hours" options={{ headerShown: false }} />
         <Stack.Screen name="admin/settings/branches" options={{ headerShown: false }} />
