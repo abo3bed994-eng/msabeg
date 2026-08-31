@@ -102,7 +102,7 @@ export default function OrderCard({ order, onPress, isAdmin, onStatusChange, onP
           </Text>
         </View>
         <Text style={[styles.orderId, { color: colors.mutedForeground, fontFamily: "Inter_400Regular" }]}>
-          #{order.id.slice(0, 8)}
+          #{order.id.slice(0, 12)}
         </Text>
       </View>
 

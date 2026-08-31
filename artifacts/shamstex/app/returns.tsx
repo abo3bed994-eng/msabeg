@@ -45,7 +45,7 @@ function ReturnCard({ ret, isStaff, colors, onUpdateStatus }: {
               طلب استرجاع
             </Text>
             <Text style={{ color: colors.mutedForeground, fontFamily: "Inter_400Regular", fontSize: 11, textAlign: "right" }}>
-              طلب #{ret.orderId.slice(0, 8)}
+              طلب #{ret.orderId.slice(0, 12)}
             </Text>
           </View>
         </View>

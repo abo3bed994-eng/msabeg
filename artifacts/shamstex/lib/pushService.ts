@@ -177,7 +177,7 @@ export async function notifyStaffNewOrder(
     await sendExpoPush(
       tokens,
       "🛍️ طلب جديد!",
-      `طلب جديد من ${customerName} — #${orderId.slice(0, 8)}`,
+      `طلب جديد من ${customerName} — #${orderId.slice(0, 12)}`,
       { type: "new_order", orderId },
       "orders"
     );

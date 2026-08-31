@@ -364,7 +364,7 @@ export default function HomeScreen() {
                   <Icon name="chevron-left" size={14} color={colors.mutedForeground} />
                   <View style={{ flex: 1, flexDirection: "row-reverse", alignItems: "center", justifyContent: "space-between" }}>
                     <Text style={{ color: colors.foreground, fontFamily: "Inter_500Medium", fontSize: 13 }}>
-                      {t("orderNum")} #{order.id.slice(0, 8)}
+                      {t("orderNum")} #{order.id.slice(0, 12)}
                     </Text>
                     <View style={[styles.activeOrderStatusPill, { backgroundColor: statusInfo.color + "22" }]}>
                       <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: statusInfo.color }} />

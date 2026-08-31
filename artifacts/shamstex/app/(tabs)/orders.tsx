@@ -308,7 +308,7 @@ export default function OrdersScreen() {
                           </Text>
                         )}
                         <Text style={{ color: colors.mutedForeground, fontFamily: "Inter_400Regular", fontSize: 11, textAlign: "right" }}>
-                          {t("orderNum")} #{ret.orderId.slice(0, 8)}
+                          {t("orderNum")} #{ret.orderId.slice(0, 12)}
                         </Text>
                       </View>
                     </View>

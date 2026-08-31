@@ -694,7 +694,7 @@ export default function CartScreen() {
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <GoldHeader
         title={editOrderId ? "تعديل الطلب" : "سلة الطلبات"}
-        subtitle={editOrderId ? `تعديل طلب #${editOrderId.slice(0, 8)}` : `${totalPieces} ثوب`}
+        subtitle={editOrderId ? `تعديل طلب #${editOrderId.slice(0, 12)}` : `${totalPieces} ثوب`}
         onBack={handleBack}
       />
 
